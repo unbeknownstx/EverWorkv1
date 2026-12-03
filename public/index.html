@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build a commercial cleaning estimate for your Southern California property. Choose from floor care, custodial cleaning, pressure washing, and more.">
+  <meta name="theme-color" content="#f9dce6">
+  <title>EverWork | Commercial cleaning in Southern California</title>
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner shell">
+      <a class="wordmark" href="/" aria-label="EverWork home"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>EverWork</a>
+      <nav aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <button type="button" class="nav-help" data-open-guide>Help me choose</button>
+      </nav>
+      <a class="header-quote button" href="#estimate">My estimate <span id="cart-count" class="count">0</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner shell">
+        <div class="hero-content">
+          <p class="eyebrow"><span class="pin-icon" aria-hidden="true"></span> SOUTHERN CALIFORNIA</p>
+          <h1 id="hero-title">A cleaner space.<br><em>On your terms.</em></h1>
+          <p class="hero-description">Commercial cleaning and property care from a local team. Pick what you need, see an estimate, and request service.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#services">Browse services</a>
+            <button type="button" class="button button-outline" data-open-guide><span class="sparkle" aria-hidden="true">✦</span> Help me choose</button>
+          </div>
+        </div>
+        <div class="hero-image" role="img" aria-label="Commercial cleaning worker buffing the floor of a sunlit lobby">
+          <span class="image-label"><span class="label-dot" aria-hidden="true"></span> COMMERCIAL FLOOR BUFFING</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="service-strip" aria-label="Service highlights">
+      <div class="shell strip-inner"><span>Combine services in one request</span><b aria-hidden="true">✦</b><span>One-time or recurring cleaning</span><b aria-hidden="true">✦</b><span>Estimates as you build</span></div>
+    </div>
+
+    <section class="shell marketplace" id="services" aria-labelledby="menu-title">
+      <div class="catalog">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="section-mark" aria-hidden="true"></span> THE SERVICE MENU</p>
+          <h2 id="menu-title">Build your clean.</h2>
+          <p>Choose the services your property needs. See your estimated cost as you go.</p>
+        </div>
+        <div class="filters" aria-label="Filter services">
+          <button type="button" aria-pressed="true" data-filter="all">All services</button>
+          <button type="button" aria-pressed="false" data-filter="floors">Floor care</button>
+          <button type="button" aria-pressed="false" data-filter="routine">Routine cleaning</button>
+          <button type="button" aria-pressed="false" data-filter="specialty">Specialty services</button>
+        </div>
+        <div id="service-grid" class="service-grid"></div>
+        <noscript><p>Enable JavaScript to build an estimate and request service.</p></noscript>
+      </div>
+
+      <aside id="estimate" class="estimate" aria-labelledby="estimate-heading">
+        <div class="estimate-heading">
+          <div class="estimate-icon" aria-hidden="true"><span class="clipboard-icon"></span></div>
+          <div><h2 id="estimate-heading">Your estimate</h2><p id="estimate-count">0 services selected</p></div>
+        </div>
+        <div id="estimate-items" class="estimate-items"></div>
+        <div class="estimate-footer">
+          <div class="estimate-total"><span>Estimated total</span><strong id="estimate-total">$0.00</strong></div>
+          <p id="estimate-basis" class="estimate-basis" hidden>Includes four weeks of recurring visits and any one-time work shown above.</p>
+          <button type="button" class="button button-pink" id="open-request" disabled>Request service</button>
+          <p>Sample pricing. We’ll confirm scope and rates with you.</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="wordmark" href="/" aria-label="EverWork home"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>EverWork</a>
+      <span>Commercial cleaning in Southern California</span>
+      <a href="#services">Service menu</a>
+    </div>
+  </footer>
+
+  <dialog id="guide-dialog" aria-labelledby="guide-title">
+    <div class="dialog-header"><p class="eyebrow"><span class="sparkle" aria-hidden="true">✦</span> SERVICE FINDER</p><button type="button" class="close-dialog" data-close aria-label="Close service finder">×</button></div>
+    <h2 id="guide-title">What does your space need?</h2>
+    <p>Pick an option to find a good starting point. You can adjust the scope in your estimate.</p>
+    <div class="guide-options" aria-label="Property needs">
+      <button type="button" data-need="shine" aria-pressed="false">Bring back the shine on hard floors</button>
+      <button type="button" data-need="finish" aria-pressed="false">Remove old finish and apply fresh wax</button>
+      <button type="button" data-need="upkeep" aria-pressed="false">Keep the property clean every week</button>
+      <button type="button" data-need="outdoors" aria-pressed="false">Clean outdoor hard surfaces</button>
+      <button type="button" data-need="height" aria-pressed="false">Reach high ledges, vents, and fixtures</button>
+      <button type="button" data-need="repairs" aria-pressed="false">Handle small repairs and adjustments</button>
+    </div>
+    <div id="guide-result" class="guide-result" hidden>
+      <p id="guide-recommendation" role="status"></p>
+      <button id="add-recommendation" type="button" class="button button-dark">Add to estimate</button>
+    </div>
+  </dialog>
+
+  <dialog id="request-dialog" aria-labelledby="request-title">
+    <div class="dialog-header"><p class="eyebrow"><span class="section-mark" aria-hidden="true"></span> EVERWORK</p><button type="button" class="close-dialog" data-close aria-label="Close service request">×</button></div>
+    <h2 id="request-title">Request service</h2>
+    <p id="request-intro">Tell us who to contact and where the property is. We’ll use your estimate as the starting scope.</p>
+    <form id="request-form">
+      <div class="contact-fields">
+        <label>Your name<input name="name" autocomplete="name" required maxlength="120"></label>
+        <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+        <label>Business name<input name="company" autocomplete="organization" required maxlength="160"></label>
+        <label>Property city<input name="city" autocomplete="address-level2" required maxlength="120"></label>
+      </div>
+      <label>Property details <span class="optional">(optional)</span><textarea name="notes" rows="3" maxlength="2000" placeholder="Access hours, surfaces, or anything we should know"></textarea></label>
+      <p id="request-error" class="form-error" role="alert" hidden></p>
+      <button type="submit" class="button button-pink">Send service request</button>
+    </form>
+    <div id="request-success" class="request-success" hidden>
+      <p>Your service request is saved. Keep this reference for your records.</p>
+      <strong id="request-reference"></strong>
+      <p id="request-final-total"></p>
+      <button type="button" class="button button-dark" data-close>Done</button>
+    </div>
+  </dialog>
+</body>
+</html>
