@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8dce7">
+  <title>Lead finder | EverWork</title>
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/operator.css">
+  <script type="module" src="/operator.mjs"></script>
+</head>
+<body class="operator">
+  <header class="site-header">
+    <div class="shell operator-header">
+      <a class="wordmark" href="/operator" aria-label="EverWork operator dashboard"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>EverWork</a>
+      <a class="button header-quote" href="/">Customer site</a>
+    </div>
+  </header>
+
+  <main class="shell operator-main">
+    <div class="operator-intro">
+      <p class="eyebrow"><span class="section-mark" aria-hidden="true"></span> SALES WORKSPACE</p>
+      <h1>Lead finder</h1>
+      <p>Find local businesses, research cleaning contracts, and track who you’ve contacted.</p>
+    </div>
+
+    <nav class="workspace-nav" aria-label="Lead finder views">
+      <button type="button" data-view="discovery" aria-current="page">Find businesses</button>
+      <button type="button" data-view="pipeline">Saved prospects <span id="saved-count" class="count">0</span></button>
+      <button type="button" data-view="awards">Public contracts</button>
+    </nav>
+    <p class="operation-status" id="workspace-status" role="status"></p>
+
+    <section data-panel="discovery" class="workspace-panel" aria-labelledby="discovery-title">
+      <form id="search-form" class="workspace-card search-form">
+        <div class="workspace-card-heading">
+          <h2 id="discovery-title">Search an area</h2>
+          <p>Find a sample of published businesses within 50 miles of a city or ZIP code.</p>
+        </div>
+        <div class="search-fields">
+          <label>City or ZIP code<input name="location" placeholder="e.g. Pasadena, CA or 91101" maxlength="100" required></label>
+          <label>Radius<select name="radius"><option value="5">5 miles</option><option value="10">10 miles</option><option value="25">25 miles</option><option value="50" selected>50 miles</option></select></label>
+          <label>Business type<select name="category"><option value="all">All types</option><option value="office">Offices</option><option value="retail">Retail</option><option value="industrial">Industrial</option><option value="healthcare">Healthcare</option><option value="education">Education</option><option value="hospitality">Hospitality</option></select></label>
+          <button type="submit" class="button button-pink">Find businesses</button>
+        </div>
+        <p class="operation-status" id="search-status" role="status"></p>
+      </form>
+      <div class="results-heading">
+        <div><h2>Nearby businesses</h2><p class="result-count" id="results-count"></p></div>
+        <label id="contact-filter-label" hidden>Contact available<select id="contact-filter"><option value="all">Show all</option><option value="email">Business email</option><option value="phone">Business phone</option></select></label>
+      </div>
+      <div class="result-list" id="search-results"></div>
+      <p class="source-credit">Business information and contact details come from published map listings. <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></p>
+    </section>
+
+    <section data-panel="pipeline" class="workspace-panel" aria-labelledby="pipeline-title" hidden>
+      <div class="results-heading pipeline-heading">
+        <div><h2 id="pipeline-title">Saved prospects</h2><p>Review a prospect, open an email draft or phone dialer, and record your follow-up.</p></div>
+        <label>Stage<select id="stage-filter"><option value="all">All stages</option><option value="saved">Saved</option><option value="contacted">Contacted</option><option value="do-not-contact">Do not contact</option></select></label>
+      </div>
+      <div id="saved-results" class="result-list"></div>
+    </section>
+
+    <section data-panel="awards" class="workspace-panel" aria-labelledby="awards-title" hidden>
+      <form id="awards-form" class="workspace-card search-form">
+        <div class="workspace-card-heading">
+          <h2 id="awards-title">Find federal cleaning contracts</h2>
+          <p>Look up federal cleaning awards by California city or Southern California county. Award amounts can cover multiple sites or years.</p>
+        </div>
+        <div class="award-fields">
+          <label>City or county<input name="city" placeholder="e.g. Pasadena or Los Angeles County" maxlength="80" required></label>
+          <button type="submit" class="button button-pink">Find contracts</button>
+        </div>
+        <p class="operation-status" id="awards-status" role="status"></p>
+      </form>
+      <div class="results-heading"><h2>Cleaning awards</h2><span id="awards-count"></span></div>
+      <div id="awards-results" class="result-list"></div>
+      <p class="source-credit">Search results are federal awards from <a href="https://www.usaspending.gov/" target="_blank" rel="noopener noreferrer">USAspending.gov</a>.</p>
+    </section>
+  </main>
+
+  <template id="lead-card">
+    <article class="lead-card">
+      <div class="lead-main">
+        <div class="lead-meta"><span class="lead-category"></span><span class="lead-distance"></span></div>
+        <h3 class="lead-name"></h3>
+        <p class="lead-address"></p>
+        <div class="lead-links">
+          <span class="lead-email"></span><span class="lead-phone"></span>
+          <a class="lead-website" target="_blank" rel="noopener noreferrer" hidden>Website</a>
+          <a class="lead-source" target="_blank" rel="noopener noreferrer" hidden>Map listing</a>
+        </div>
+      </div>
+      <div class="lead-actions"></div>
+    </article>
+  </template>
+
+  <template id="award-card">
+    <article class="lead-card award-card">
+      <div class="lead-main"><p class="lead-meta award-meta"></p><h3 class="lead-name"></h3><p class="award-vendor"></p></div>
+      <div class="award-value"><strong></strong><span>Award amount</span><a target="_blank" rel="noopener noreferrer">View award</a></div>
+    </article>
+  </template>
+
+  <dialog id="prospect-dialog" aria-labelledby="prospect-title">
+    <div class="dialog-header"><p class="eyebrow"><span class="section-mark" aria-hidden="true"></span> SAVED PROSPECT</p><button type="button" class="close-dialog" data-close aria-label="Close prospect">×</button></div>
+    <h2 id="prospect-title"></h2>
+    <p id="prospect-address"></p>
+    <form id="stage-form" class="dialog-inline">
+      <label>Stage<select name="status"><option value="saved">Saved</option><option value="contacted">Contacted</option><option value="do-not-contact">Do not contact</option></select></label>
+      <button type="submit" class="button button-dark">Update stage</button>
+    </form>
+    <p class="operation-status" id="prospect-status" role="status"></p>
+    <div id="outreach-tools">
+      <details class="prospect-tool">
+        <summary>Prepare an email</summary>
+        <form id="email-form" class="prospect-form">
+          <div class="contact-fields">
+            <label>Business email<input type="email" name="recipient" required maxlength="254"></label>
+            <label>Your name<input name="sender" required maxlength="100" autocomplete="name"></label>
+          </div>
+          <label>EverWork website link<input name="quoteUrl" type="url" maxlength="2000" placeholder="https://your-everwork-site.example"></label>
+          <label>Business mailing address<input name="mailingAddress" required maxlength="240" autocomplete="street-address"></label>
+          <button type="submit" class="button button-dark">Prepare draft</button>
+        </form>
+        <div id="email-draft" class="prospect-form" hidden>
+          <label>Subject<input id="email-subject" maxlength="180"></label>
+          <label>Message<textarea id="email-body" rows="8" maxlength="4000"></textarea></label>
+          <a id="open-email" class="button button-pink">Open in email app</a>
+        </div>
+      </details>
+      <details class="prospect-tool">
+        <summary>Prepare a call</summary>
+        <div class="prospect-form">
+          <p id="call-script"></p>
+          <a id="open-dialer" class="button button-dark" hidden>Open phone dialer</a>
+          <p id="no-phone" hidden>No business phone listed. Check the business’s website for a public number.</p>
+        </div>
+      </details>
+    </div>
+    <p id="outreach-suppressed" class="profile-notice" hidden>Outreach is disabled for this prospect.</p>
+    <details class="prospect-tool">
+      <summary>Prior service record</summary>
+      <form id="evidence-form" class="prospect-form">
+        <p>Save a published record that identifies this property and its previous provider. Use the amount shown in that record if one is available.</p>
+        <div class="contact-fields">
+          <label>Service provider<input name="vendor" required maxlength="160"></label>
+          <label>Published amount (USD)<input name="amount" type="number" min="0" max="1000000000" step="0.01"></label>
+        </div>
+        <label>Source link<input name="sourceUrl" type="url" required maxlength="2000" placeholder="https://..."></label>
+        <a id="evidence-link" target="_blank" rel="noopener noreferrer" hidden>Open saved source</a>
+        <div class="dialog-actions"><button type="submit" class="button button-dark">Save record</button><button type="button" class="button button-outline" id="clear-evidence" hidden>Remove record</button></div>
+      </form>
+    </details>
+  </dialog>
+</body>
+</html>
